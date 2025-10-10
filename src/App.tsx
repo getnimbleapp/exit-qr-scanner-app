@@ -25,14 +25,12 @@ export default function App() {
 
   const handleApiResult = useCallback(
     (ok: boolean, msg?: string, userData?: Object) => {
-      console.log("User Data", userData);
-
       setMessage(msg);
       if (ok) {
-        setUserData(userData ?? null); // <-- store user data
+        setUserData(userData ?? null);
         setStatus("success");
       } else {
-        setUserData(null); // clear on failure
+        setUserData(null);
         setStatus("error");
       }
     },
@@ -45,7 +43,36 @@ export default function App() {
       verifyingRef.current = true;
 
       try {
-        const res = await api.verifyQrToken(token);
+        // Parse QR code to extract order ID or order code
+        let params: { orderId?: string; orderCode?: string } = {};
+
+        // Try to extract orderId from { orderId: "xxx" } or { "orderId": "xxx" }
+        // Support both with and without quotes around the key for backward compatibility
+        const orderIdMatch = token.match(/["{]?\s*orderId\s*["}]?\s*:\s*"([^"]+)"/);
+        if (orderIdMatch && orderIdMatch[1]) {
+          params.orderId = orderIdMatch[1];
+        } else if (token.startsWith('ORD-')) {
+          // Check if it's ORD- format
+          params.orderCode = token;
+        } else {
+          // Last attempt: try to parse as valid JSON
+          try {
+            const parsed = JSON.parse(token);
+            if (parsed && typeof parsed === 'object' && parsed.orderId) {
+              params.orderId = parsed.orderId;
+            }
+          } catch {
+            // Ignore parse errors
+          }
+        }
+
+        // Check if params is empty
+        if (!params.orderId && !params.orderCode) {
+          handleApiResult(false, "Oops, this is not Nimble QR code");
+          return;
+        }
+
+        const res = await api.verifyOrder(params);
         handleApiResult(res.success, res.message, res.data);
       } catch (e) {
         handleApiResult(
@@ -62,14 +89,19 @@ export default function App() {
   );
 
   const submitOrder = useCallback(
-    async (orderId: string) => {
-      if (!orderId?.trim() || verifyingRef.current) return;
+    async (input: string) => {
+      if (!input?.trim() || verifyingRef.current) return;
       verifyingRef.current = true;
       setStatus("scanning"); // show spinner feel
 
       try {
-        const res = await api.verifyOrderId(orderId.trim());
-        handleApiResult(res.success, res.message);
+        const trimmed = input.trim();
+        const params = trimmed.startsWith('ORD-')
+          ? { orderCode: trimmed }
+          : { orderId: trimmed };
+
+        const res = await api.verifyOrder(params);
+        handleApiResult(res.success, res.message, res.data);
       } catch (e) {
         handleApiResult(
           false,
@@ -105,7 +137,7 @@ export default function App() {
         )}
 
         {status === "success" && (
-          <ResultScreen ok userData={userData} onReset={reset} />
+          <ResultScreen ok responseData={userData} onReset={reset} />
         )}
 
         {status === "error" && (

@@ -1,16 +1,32 @@
 type Props = {
   ok: boolean;
   message?: string;
-  userData?: Object | null;
+  responseData?: {
+    data?: {
+      userId?: {
+        name?: string;
+        [key: string]: any;
+      };
+      shopId?: {
+        name?: string;
+        [key: string]: any;
+      };
+      [key: string]: any;
+    };
+    [key: string]: any;
+  } | null;
   onReset: () => void;
 };
 
 export default function ResultScreen({
   ok,
   message,
-  userData,
+  responseData,
   onReset,
 }: Props) {
+  const userName = responseData?.data?.userId?.name || "valued customer";
+  const shopName = responseData?.data?.shopId?.name || "our store";
+
   return (
     <div className="stack-24" style={{ width: "100%", textAlign: "center" }}>
       <h1 className="title">Scanning Result</h1>
@@ -49,9 +65,9 @@ export default function ResultScreen({
 
       {ok ? (
         <p className="helper" style={{ fontSize: 18 }}>
-          All good! Thank you <strong>{`${(userData as any)?.name}`}</strong>{" "}
-          for shopping with <br />
-          Neighbors Market on Nimble
+          All good! Thank you <strong>{userName}</strong> for shopping with
+          <br />
+          {shopName} on Nimble
         </p>
       ) : (
         <p
