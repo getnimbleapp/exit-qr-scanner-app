@@ -25,7 +25,8 @@ export function useQrScanner({ active, videoRef, onResult, onError }: UseQrScann
     const startScanner = async (constraints: MediaStreamConstraints) => {
       try {
         await reader.decodeFromConstraints(constraints, videoRef.current!, (result, err, controls) => {
-          if (err) {
+          // Ignore NotFoundException errors - they're normal when no QR code is in frame
+          if (err && !err.message?.includes('No MultiFormat Readers')) {
             console.warn("QR decode error:", err);
           }
 
