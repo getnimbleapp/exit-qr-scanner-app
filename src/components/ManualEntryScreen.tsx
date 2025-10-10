@@ -48,8 +48,9 @@ export default function ManualEntryScreen({
           </span>
           <input
             className="input"
-            type="text"
+            type="tel"
             inputMode="numeric"
+            pattern="[0-9]*"
             placeholder="13-digit Order ID"
             value={orderId}
             onChange={(e) => {
@@ -58,6 +59,7 @@ export default function ManualEntryScreen({
               setOrderId(value);
             }}
             style={{ width: 320 }}
+            autoFocus
           />
         </div>
         <button
