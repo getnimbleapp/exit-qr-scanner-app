@@ -3,6 +3,7 @@ import IdleScreen from "./components/IdleScreen";
 import ScannerScreen from "./components/ScannerScreen";
 import ManualEntryScreen from "./components/ManualEntryScreen";
 import ResultScreen from "./components/ResultScreen";
+import DownloadScreen from "./components/DownloadScreen";
 import type { VerifyStatus } from "./types";
 import { api } from "./services/api";
 
@@ -11,6 +12,7 @@ export default function App() {
   const [message, setMessage] = useState<string | undefined>(undefined);
   const verifyingRef = useRef(false); // debounce API calls
   const [userData, setUserData] = useState<Object | null>(null);
+  const [downloadPlatform, setDownloadPlatform] = useState<"ios" | "android" | null>(null);
 
   const reset = useCallback(() => {
     verifyingRef.current = false;
@@ -142,10 +144,39 @@ export default function App() {
       <img src="/nimble-logo.svg" alt="Nimble" className="app-logo" />
 
       {/* Manual entry button - shown on idle and scanning screens */}
-      {(status === "idle" || status === "scanning") && (
+      {(status === "idle" || status === "scanning") && !downloadPlatform && (
         <button className="button-link" onClick={startManualEntry}>
           Can't scan? Enter Manually
         </button>
+      )}
+
+      {/* App Store and Google Play badges - shown when not on download screen */}
+      {!downloadPlatform && (
+        <div className="store-badges">
+          <p className="store-badges-title">Get the app</p>
+          <button
+            onClick={() => setDownloadPlatform("ios")}
+            className="store-badge"
+            aria-label="Download on the App Store"
+          >
+            <img src="/icon-appstore.svg" alt="" className="store-badge-icon" />
+            <div className="store-badge-text">
+              <span className="store-badge-small">Download on the</span>
+              <span className="store-badge-large">App Store</span>
+            </div>
+          </button>
+          <button
+            onClick={() => setDownloadPlatform("android")}
+            className="store-badge"
+            aria-label="Get it on Google Play"
+          >
+            <img src="/icon-playstore.svg" alt="" className="store-badge-icon" />
+            <div className="store-badge-text">
+              <span className="store-badge-small">GET IT ON</span>
+              <span className="store-badge-large">Google Play</span>
+            </div>
+          </button>
+        </div>
       )}
 
       <main
@@ -154,26 +185,35 @@ export default function App() {
           /* ensures iOS treats as user-activated */
         }}
       >
-        {status === "idle" && <IdleScreen onStart={startScan} />}
-
-        {status === "scanning" && (
-          <ScannerScreen onResult={verifyToken} onCancel={reset} />
-        )}
-
-        {status === "manual" && (
-          <ManualEntryScreen
-            onSubmit={submitOrder}
-            onCancel={reset}
-            submitting={verifyingRef.current}
+        {downloadPlatform ? (
+          <DownloadScreen
+            platform={downloadPlatform}
+            onClose={() => setDownloadPlatform(null)}
           />
-        )}
+        ) : (
+          <>
+            {status === "idle" && <IdleScreen onStart={startScan} />}
 
-        {status === "success" && (
-          <ResultScreen ok responseData={userData} onReset={reset} />
-        )}
+            {status === "scanning" && (
+              <ScannerScreen onResult={verifyToken} onCancel={reset} />
+            )}
 
-        {status === "error" && (
-          <ResultScreen ok={false} message={message} onReset={reset} />
+            {status === "manual" && (
+              <ManualEntryScreen
+                onSubmit={submitOrder}
+                onCancel={reset}
+                submitting={verifyingRef.current}
+              />
+            )}
+
+            {status === "success" && (
+              <ResultScreen ok responseData={userData} onReset={reset} />
+            )}
+
+            {status === "error" && (
+              <ResultScreen ok={false} message={message} onReset={reset} />
+            )}
+          </>
         )}
       </main>
     </div>

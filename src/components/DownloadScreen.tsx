@@ -1,0 +1,48 @@
+type Props = {
+  platform: "ios" | "android";
+  onClose: () => void;
+};
+
+export default function DownloadScreen({ platform, onClose }: Props) {
+  const title = platform === "ios" ? "Download iPhone App" : "Download Android App";
+  const qrCodeSrc = platform === "ios"
+    ? "/qr-nimble-ios-app.svg"
+    : "/qr-nimble-android-app.svg";
+
+  return (
+    <div className="stack-24" style={{ width: "100%", textAlign: "center" }}>
+      <h1 className="title">{title}</h1>
+
+      <div
+        style={{
+          width: "min(420px, 80vw)",
+          height: "min(420px, 80vw)",
+          margin: "32px auto",
+          padding: "16px",
+          background: "#fff",
+          borderRadius: "20px",
+          boxShadow: "0 10px 40px rgba(0,0,0,.1)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <img
+          src={qrCodeSrc}
+          alt={`${title} QR Code`}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "contain",
+          }}
+        />
+      </div>
+
+      <button className="button" onClick={onClose}>
+        Close
+      </button>
+
+      <div className="footerGap" />
+    </div>
+  );
+}
