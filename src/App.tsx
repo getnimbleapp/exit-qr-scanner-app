@@ -118,6 +118,20 @@ export default function App() {
 
   return (
     <div className="app">
+      {/* Background decorative vectors */}
+      <img
+        src="/Vector 10.svg"
+        alt=""
+        className="bg-vector-left"
+        aria-hidden="true"
+      />
+      <img
+        src="/Vector 11.svg"
+        alt=""
+        className="bg-vector-right"
+        aria-hidden="true"
+      />
+
       <main
         className="container"
         onTouchStart={() => {

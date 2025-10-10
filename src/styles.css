@@ -1,5 +1,5 @@
 :root{
-  --bg:#ffffff;
+  --bg:#E2F5DB;
   --text:#121212;
   --muted:#6a6f73;
   --teal:#0e5c59;          /* primary */
@@ -19,6 +19,31 @@ h1,h2,h3,p{ margin:0; }
   display:flex;
   align-items:center;
   justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Decorative background vectors */
+.bg-vector-left{
+  position: absolute;
+  width: 1249.43px;
+  height: 841.26px;
+  left: -600px;
+  top: 200px;
+  transform: rotate(241.62deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-vector-right{
+  position: absolute;
+  width: 1249.43px;
+  height: 841.26px;
+  left: 628px;
+  top: -160px;
+  transform: rotate(130deg);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .container{
@@ -30,6 +55,8 @@ h1,h2,h3,p{ margin:0; }
   justify-content:flex-start;
   padding:32px 24px;
   gap:32px;
+  position:relative;
+  z-index:1;
 }
 
 .title{
