@@ -27,6 +27,13 @@ export const api = {
       const responseData = await res.json();
 
       if (res.status === 200) {
+        // Check success field from response
+        if (responseData.success === false) {
+          return {
+            success: false,
+            message: responseData.message || "Order validation failed",
+          };
+        }
         return {
           success: true,
           message: responseData.message || "Order Validated Successfully",

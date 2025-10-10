@@ -1,4 +1,4 @@
-export type VerifyStatus = 'idle' | 'scanning' | 'success' | 'error';
+export type VerifyStatus = 'idle' | 'scanning' | 'manual' | 'success' | 'error';
 
 export interface VerifyResponse {
   status: 'ok' | 'error';

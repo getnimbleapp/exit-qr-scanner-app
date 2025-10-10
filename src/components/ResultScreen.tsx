@@ -72,11 +72,19 @@ export default function ResultScreen({
       ) : (
         <p
           className="helper"
-          style={{ fontSize: 18, maxWidth: 540, margin: "0 auto" }}
+          style={{ fontSize: 22, maxWidth: 540, margin: "0 auto" }}
         >
           Hi! There&apos;s an issue with your order. Please see one of our team
-          members to resolve this. We apologize for the inconvenience.
-          {message ? ` (${message})` : ""}
+          members to resolve this.
+          <br />
+          We apologize for the inconvenience.
+          {message && (
+            <>
+              <br />
+              <br />
+              ({message})
+            </>
+          )}
         </p>
       )}
 

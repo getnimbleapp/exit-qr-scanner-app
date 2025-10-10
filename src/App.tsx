@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import IdleScreen from "./components/IdleScreen";
 import ScannerScreen from "./components/ScannerScreen";
+import ManualEntryScreen from "./components/ManualEntryScreen";
 import ResultScreen from "./components/ResultScreen";
 import type { VerifyStatus } from "./types";
 import { api } from "./services/api";
@@ -21,6 +22,11 @@ export default function App() {
   const startScan = useCallback(() => {
     setMessage(undefined);
     setStatus("scanning");
+  }, []);
+
+  const startManualEntry = useCallback(() => {
+    setMessage(undefined);
+    setStatus("manual");
   }, []);
 
   const handleApiResult = useCallback(
@@ -132,22 +138,34 @@ export default function App() {
         aria-hidden="true"
       />
 
+      {/* Logo */}
+      <img src="/nimble-logo.svg" alt="Nimble" className="app-logo" />
+
+      {/* Manual entry button - shown on idle and scanning screens */}
+      {(status === "idle" || status === "scanning") && (
+        <button className="button-link" onClick={startManualEntry}>
+          Can't scan? Enter Manually
+        </button>
+      )}
+
       <main
         className="container"
         onTouchStart={() => {
           /* ensures iOS treats as user-activated */
         }}
       >
-        {status === "idle" && (
-          <IdleScreen
-            onStart={startScan}
-            onSubmitOrder={submitOrder}
-            submitting={verifyingRef.current}
-          />
-        )}
+        {status === "idle" && <IdleScreen onStart={startScan} />}
 
         {status === "scanning" && (
           <ScannerScreen onResult={verifyToken} onCancel={reset} />
+        )}
+
+        {status === "manual" && (
+          <ManualEntryScreen
+            onSubmit={submitOrder}
+            onCancel={reset}
+            submitting={verifyingRef.current}
+          />
         )}
 
         {status === "success" && (

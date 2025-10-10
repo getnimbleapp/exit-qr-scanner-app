@@ -70,10 +70,11 @@ export default function ScannerScreen({ onResult, onCancel }: Props) {
 
   return (
     <div className="stack-16" style={{ width: "100%" }}>
-      <h1 className="title">
+      <h1 className="title">Scan Purchase Confirmation QR Code</h1>
+      <p className="helper" style={{ fontSize: 22, marginTop: -8, width: 600 }}>
         Please position the QR code from your Purchase Confirmation screen over
-        the scanning area on this tablet, thanks.
-      </h1>
+        the scanning area, thanks.
+      </p>
 
       <div className="videoWrap">
         <video ref={videoRef} muted playsInline autoPlay />
