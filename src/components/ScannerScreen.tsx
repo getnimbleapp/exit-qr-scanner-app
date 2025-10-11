@@ -62,19 +62,9 @@ export default function ScannerScreen({ onResult, onCancel }: Props) {
     onError: handleErr,
   });
 
-  const helper = useMemo(() => {
-    return permError
-      ? "Camera access error. Please allow camera permission in the browser settings and try again."
-      : "Scanning QR code on your mobile device";
-  }, [permError]);
-
   return (
-    <div className="stack-16" style={{ width: "100%" }}>
-      <h1 className="title">Scan Purchase Confirmation QR Code</h1>
-      <p className="helper" style={{ fontSize: 22, marginTop: -8, width: 600 }}>
-        Please position the QR code from your Purchase Confirmation screen over
-        the scanning area, thanks.
-      </p>
+    <div className="stack-24" style={{ width: "100%" }}>
+      <h1 className="title">Purchase Confirmation QR Code</h1>
 
       <div className="videoWrap">
         <video ref={videoRef} muted playsInline autoPlay />
@@ -84,17 +74,11 @@ export default function ScannerScreen({ onResult, onCancel }: Props) {
         </div>
       </div>
 
-      <div className="card">
-        <div className="spinner" />
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <strong>{helper}</strong>
-          {!permError && (
-            <span className="helper">
-              Please wait, scanning QR code on your mobile device…
-            </span>
-          )}
-        </div>
-      </div>
+      <p className="helper" style={{ fontSize: 22, maxWidth: 600 }}>
+        {permError
+          ? "Camera access error. Please allow camera permission in the browser settings and try again."
+          : "Please position the QR code from your Purchase Confirmation screen over the scanning area."}
+      </p>
 
       <button className="button" onClick={onCancel}>
         Cancel

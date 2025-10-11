@@ -33,8 +33,7 @@ export default function ManualEntryScreen({
     <div className="stack-24" style={{ width: "100%" }}>
       <h1 className="title">Enter Order ID Manually</h1>
       <p className="helper" style={{ fontSize: 22, marginTop: -8, width: 600 }}>
-        If you're unable to scan the QR code, please enter the 13-digit Order
-        ID from your Purchase Confirmation screen or Order Receipt.
+        If you're unable to scan the QR code, please enter the 13-digit Order ID from your Purchase Confirmation screen or Receipt.
       </p>
 
       <div

@@ -24,8 +24,8 @@ export default function DownloadScreen({ platform, onClose }: Props) {
 
       <div
         style={{
-          width: "min(420px, 80vw)",
-          height: "min(420px, 80vw)",
+          width: "min(315px, 60vw)",
+          height: "min(315px, 60vw)",
           margin: "32px auto",
           padding: "16px",
           background: "#fff",

@@ -150,7 +150,7 @@ export default function App() {
       {/* Manual entry button - shown on idle and scanning screens */}
       {(status === "idle" || status === "scanning") && !downloadPlatform && (
         <button className="button-link" onClick={startManualEntry}>
-          Can't scan? Enter Manually
+          Enter Manually
         </button>
       )}
 
