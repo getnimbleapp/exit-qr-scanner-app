@@ -97,12 +97,35 @@ h1,h2,h3,p{ margin:0; }
   font-weight:700;
   font-size:16px;
   cursor:pointer;
-  background:#d1d5db;
-  color:#4b5563;
+  background:#9ca3af;
+  color:#fff;
   transition:transform .06s ease, background .2s ease;
 }
-.button-secondary:hover{ background:#c1c5cb; }
+.button-secondary:hover{ background:#8891a0; }
 .button-secondary:active{ transform: translateY(1px) scale(.99); }
+
+/* Timed button with auto-fill animation */
+.timed-button{
+  position: relative;
+  overflow: hidden;
+}
+
+.timed-button-fill{
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: var(--teal);
+  transition: width 0.05s linear;
+  z-index: 0;
+}
+
+.timed-button-content{
+  position: relative;
+  z-index: 1;
+  color: #fff;
+}
 
 .button-link{
   position:absolute;

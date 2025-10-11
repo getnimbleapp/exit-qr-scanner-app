@@ -1,3 +1,6 @@
+import { useAutoReset } from "../hooks/useAutoReset";
+import TimedButton from "./TimedButton";
+
 type Props = {
   ok: boolean;
   message?: string;
@@ -26,6 +29,12 @@ export default function ResultScreen({
 }: Props) {
   const userName = responseData?.data?.userId?.name || "valued customer";
   const shopName = responseData?.data?.shopId?.name || "our store";
+
+  // Auto-reset after 15 seconds
+  const { progress } = useAutoReset({
+    callback: onReset,
+    delay: 15000,
+  });
 
   return (
     <div className="stack-24" style={{ width: "100%", textAlign: "center" }}>
@@ -88,9 +97,9 @@ export default function ResultScreen({
         </p>
       )}
 
-      <button className="button" onClick={onReset}>
+      <TimedButton variant="secondary" onClick={onReset} progress={progress}>
         {ok ? "Done" : "Try Again"}
-      </button>
+      </TimedButton>
       <div className="footerGap" />
     </div>
   );

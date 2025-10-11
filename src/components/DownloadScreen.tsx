@@ -1,3 +1,6 @@
+import { useAutoReset } from "../hooks/useAutoReset";
+import TimedButton from "./TimedButton";
+
 type Props = {
   platform: "ios" | "android";
   onClose: () => void;
@@ -8,6 +11,12 @@ export default function DownloadScreen({ platform, onClose }: Props) {
   const qrCodeSrc = platform === "ios"
     ? "/qr-nimble-ios-app.svg"
     : "/qr-nimble-android-app.svg";
+
+  // Auto-close after 15 seconds
+  const { progress } = useAutoReset({
+    callback: onClose,
+    delay: 15000,
+  });
 
   return (
     <div className="stack-24" style={{ width: "100%", textAlign: "center" }}>
@@ -38,9 +47,9 @@ export default function DownloadScreen({ platform, onClose }: Props) {
         />
       </div>
 
-      <button className="button" onClick={onClose}>
+      <TimedButton variant="secondary" onClick={onClose} progress={progress}>
         Close
-      </button>
+      </TimedButton>
 
       <div className="footerGap" />
     </div>

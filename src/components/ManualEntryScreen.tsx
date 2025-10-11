@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useAutoReset } from "../hooks/useAutoReset";
+import TimedButton from "./TimedButton";
 
 type Props = {
   onSubmit: (orderId: string) => void;
@@ -12,6 +14,13 @@ export default function ManualEntryScreen({
   submitting,
 }: Props) {
   const [orderId, setOrderId] = useState("");
+
+  // Auto-reset after 15 seconds, reset timer when orderId changes
+  const { progress } = useAutoReset({
+    callback: onCancel,
+    delay: 15000,
+    resetDependencies: [orderId],
+  });
 
   const handleSubmit = () => {
     if (orderId.trim()) {
@@ -71,13 +80,14 @@ export default function ManualEntryScreen({
         </button>
       </div>
 
-      <button
-        className="button-secondary"
+      <TimedButton
+        variant="secondary"
         onClick={onCancel}
+        progress={progress}
         style={{ marginTop: 16 }}
       >
         Cancel
-      </button>
+      </TimedButton>
 
       <div className="footerGap" />
     </div>

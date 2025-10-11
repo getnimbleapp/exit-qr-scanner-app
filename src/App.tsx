@@ -31,6 +31,10 @@ export default function App() {
     setStatus("manual");
   }, []);
 
+  const closeDownload = useCallback(() => {
+    setDownloadPlatform(null);
+  }, []);
+
   const handleApiResult = useCallback(
     (ok: boolean, msg?: string, userData?: Object) => {
       setMessage(msg);
@@ -188,7 +192,7 @@ export default function App() {
         {downloadPlatform ? (
           <DownloadScreen
             platform={downloadPlatform}
-            onClose={() => setDownloadPlatform(null)}
+            onClose={closeDownload}
           />
         ) : (
           <>
