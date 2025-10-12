@@ -25,7 +25,7 @@ adb install kiosk/Fully-Kiosk-Browser-v1.53.1.apk
   - Select "Full Screen Mode", disable Action and Address bars
   - Click "Start Using Fully"
 6. Settings (Slide from left edge to open menu) 
-  - Settings -> Web Content
+  - Settings -> Web Content Settings
     - Enable Camera Capture Upload (both pictures and videos): On
     - Exit to previous screen
   - Settings -> Web Browsing Settings

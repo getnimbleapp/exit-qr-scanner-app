@@ -1,6 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import IdleScreen from "./components/IdleScreen";
-import ScannerScreen from "./components/ScannerScreen";
+import CameraScanner from "./components/CameraScanner";
 import ManualEntryScreen from "./components/ManualEntryScreen";
 import ResultScreen from "./components/ResultScreen";
 import DownloadScreen from "./components/DownloadScreen";
@@ -26,10 +25,21 @@ export default function App() {
     setStatus("scanning");
   }, []);
 
+  const handleScanTimeout = useCallback(() => {
+    // Return to idle after scan timeout
+    reset();
+  }, [reset]);
+
   const startManualEntry = useCallback(() => {
     setMessage(undefined);
     setStatus("manual");
   }, []);
+
+  const openDownload = useCallback((platform: "ios" | "android") => {
+    setDownloadPlatform(platform);
+    // Always reset to idle when opening download screen
+    reset();
+  }, [reset]);
 
   const closeDownload = useCallback(() => {
     setDownloadPlatform(null);
@@ -159,7 +169,7 @@ export default function App() {
         <div className="store-badges">
           <p className="store-badges-title">Get the app</p>
           <button
-            onClick={() => setDownloadPlatform("ios")}
+            onClick={() => openDownload("ios")}
             className="store-badge"
             aria-label="Download on the App Store"
           >
@@ -170,7 +180,7 @@ export default function App() {
             </div>
           </button>
           <button
-            onClick={() => setDownloadPlatform("android")}
+            onClick={() => openDownload("android")}
             className="store-badge"
             aria-label="Get it on Google Play"
           >
@@ -183,12 +193,7 @@ export default function App() {
         </div>
       )}
 
-      <main
-        className="container"
-        onTouchStart={() => {
-          /* ensures iOS treats as user-activated */
-        }}
-      >
+      <main className="container">
         {downloadPlatform ? (
           <DownloadScreen
             platform={downloadPlatform}
@@ -196,10 +201,13 @@ export default function App() {
           />
         ) : (
           <>
-            {status === "idle" && <IdleScreen onStart={startScan} />}
-
-            {status === "scanning" && (
-              <ScannerScreen onResult={verifyToken} onCancel={reset} />
+            {(status === "idle" || status === "scanning") && (
+              <CameraScanner
+                mode={status}
+                onMotionDetected={startScan}
+                onQrScanned={verifyToken}
+                onTimeout={handleScanTimeout}
+              />
             )}
 
             {status === "manual" && (
