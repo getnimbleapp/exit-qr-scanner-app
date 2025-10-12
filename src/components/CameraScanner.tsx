@@ -266,7 +266,8 @@ export default function CameraScanner({ mode, onMotionDetected, onQrScanned, onT
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            display: "block"
+            display: "block",
+            transform: "scaleX(-1)"
           }}
         />
 
