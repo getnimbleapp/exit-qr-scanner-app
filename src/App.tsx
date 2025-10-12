@@ -13,6 +13,10 @@ export default function App() {
   const [userData, setUserData] = useState<Object | null>(null);
   const [downloadPlatform, setDownloadPlatform] = useState<"ios" | "android" | null>(null);
 
+  // Audio refs for sound effects
+  const successAudioRef = useRef<HTMLAudioElement | null>(null);
+  const failedAudioRef = useRef<HTMLAudioElement | null>(null);
+
   const reset = useCallback(() => {
     verifyingRef.current = false;
     setMessage(undefined);
@@ -51,9 +55,21 @@ export default function App() {
       if (ok) {
         setUserData(userData ?? null);
         setStatus("success");
+        // Play success sound
+        if (!successAudioRef.current) {
+          successAudioRef.current = new Audio('/sound-success.mp3');
+        }
+        successAudioRef.current.currentTime = 0;
+        successAudioRef.current.play().catch(err => console.log('Audio play failed:', err));
       } else {
         setUserData(null);
         setStatus("error");
+        // Play error sound
+        if (!failedAudioRef.current) {
+          failedAudioRef.current = new Audio('/sound-failed.mp3');
+        }
+        failedAudioRef.current.currentTime = 0;
+        failedAudioRef.current.play().catch(err => console.log('Audio play failed:', err));
       }
     },
     []
@@ -114,7 +130,6 @@ export default function App() {
     async (input: string) => {
       if (!input?.trim() || verifyingRef.current) return;
       verifyingRef.current = true;
-      setStatus("scanning"); // show spinner feel
 
       try {
         const trimmed = input.trim();

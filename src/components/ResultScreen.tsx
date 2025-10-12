@@ -30,10 +30,10 @@ export default function ResultScreen({
   const userName = responseData?.data?.userId?.name || "valued customer";
   const shopName = responseData?.data?.shopId?.name || "our store";
 
-  // Auto-reset after 15 seconds
+  // Auto-reset after 7.5 seconds
   const { progress } = useAutoReset({
     callback: onReset,
-    delay: 15000,
+    delay: 7500,
   });
 
   return (
