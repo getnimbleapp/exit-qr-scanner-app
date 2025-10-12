@@ -51,6 +51,7 @@ adb install kiosk/Fully-Kiosk-Browser-v1.53.1.apk
   - Settings -> Device Management
     - Launch on Boot: On
     - Get Device Admin: On
+    - Disable Keyguard (Lock Screen): On
     - Exit from settings (back to nimble scanner page)
     - You will see Permission popup - click OK
     - Select "While Using the App"
