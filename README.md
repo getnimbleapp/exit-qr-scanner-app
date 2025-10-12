@@ -24,9 +24,11 @@ adb install kiosk/Fully-Kiosk-Browser-v1.53.1.apk
   - Set URL to `http://exit.getnimbleapp.com
   - Select "Full Screen Mode", disable Action and Address bars
   - Click "Start Using Fully"
-6. Settings (Slide from left edge to open menu) 
+6. Settings (Slide from left edge to open menu)
   - Settings -> Web Content Settings
+    - Autoplay Audio: On
     - Enable Camera Capture Upload (both pictures and videos): On
+    - Enable Webcam Access: On
     - Exit to previous screen
   - Settings -> Web Browsing Settings
     - Enable Pull to Refresh: On
