@@ -7,7 +7,8 @@
   - Connect to Wi-Fi
   - Use Nimble shared account, not personal
   - Disable Bluetooth
-  - Disable Auto-rotate (set Landscape mode)
+  - Disable Auto-rotate (set Landscape mode, keep Auto for Amazon Fire)
+  - Disable battery optimization and auto low power schedule
 2. Activate Developer Mode
   - Enable USB Debugging
   - Disable USB File Transfer
@@ -49,6 +50,7 @@ adb install kiosk/Fully-Kiosk-Browser-v1.53.1.apk
     - Default Webview Background Color: FFE2F5DB
     - Exit to previous screen
   - Settings -> Device Management
+    - Orientation: Landscape
     - Launch on Boot: On
     - Get Device Admin: On
     - Disable Keyguard (Lock Screen): On
